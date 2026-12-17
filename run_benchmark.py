@@ -13,6 +13,38 @@ issues = json.loads(
     (Path(__file__).resolve().parent / "selected_issues.json").read_text()
 )
 
+
+def read_evaluation_result(run_id, issue):
+    """Read the SWE-bench per-instance evaluation report."""
+    paths = [
+        Path("logs/evaluation") / run_id,
+        Path("logs/run_evaluation") / run_id,
+    ]
+
+    matches = []
+    for base in paths:
+        if base.exists():
+            matches.extend(base.glob(f"*/{issue}/report.json"))
+
+    if len(matches) != 1:
+        raise RuntimeError(
+            f"Expected one evaluation report for {issue}, "
+            f"found {len(matches)}. Check the evaluation logs."
+        )
+
+    report = json.loads(matches[0].read_text())
+
+    if issue not in report or not isinstance(
+        report[issue].get("resolved"), bool
+    ):
+        raise RuntimeError(
+            f"Invalid evaluation result for {issue}: "
+            f"{matches[0]}"
+        )
+
+    return report[issue]["resolved"]
+
+
 def now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -175,14 +207,17 @@ for number, item in enumerate(issues, 1):
         )
         result["evaluation_exit_code"] = eval_code
 
-        log = (folder / "evaluation.log").read_text()
 
-        result["resolved"] = (
-            eval_code == 0
-            and re.search(
-                r"Instances resolved:\s+1\b", log
-            ) is not None
+    if eval_code == 0:
+        result["resolved"] = read_evaluation_result(
+            f"benchmark-10-{issue}", issue
         )
+    else:
+        result["resolved"] = False
+        result["evaluation_error"] = (
+            "Evaluation process exited with an error."
+        )
+
 
         result["status"] = (
             "resolved" if result["resolved"]
