@@ -1,0 +1,72 @@
+[
+  {
+    "instance_id": "sympy__sympy-15976",
+    "repo": "sympy/sympy",
+    "difficulty": "15 min - 1 hour",
+    "base_commit": "701441853569d370506514083b995d11f9a130bd",
+    "image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-15976:latest"
+  },
+  {
+    "instance_id": "sympy__sympy-13974",
+    "repo": "sympy/sympy",
+    "difficulty": "15 min - 1 hour",
+    "base_commit": "84c125972ad535b2dfb245f8d311d347b45e5b8a",
+    "image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-13974:latest"
+  },
+  {
+    "instance_id": "django__django-15957",
+    "repo": "django/django",
+    "difficulty": "1-4 hours",
+    "base_commit": "f387d024fc75569d2a4a338bfda76cc2f328f627",
+    "image": "swebench/sweb.eval.x86_64.django_1776_django-15957:latest"
+  },
+  {
+    "instance_id": "django__django-11451",
+    "repo": "django/django",
+    "difficulty": "<15 min fix",
+    "base_commit": "e065b293878b1e3ea56655aa9d33e87576cd77ff",
+    "image": "swebench/sweb.eval.x86_64.django_1776_django-11451:latest"
+  },
+  {
+    "instance_id": "astropy__astropy-7606",
+    "repo": "astropy/astropy",
+    "difficulty": "15 min - 1 hour",
+    "base_commit": "3cedd79e6c121910220f8e6df77c54a0b344ea94",
+    "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-7606:latest"
+  },
+  {
+    "instance_id": "astropy__astropy-13398",
+    "repo": "astropy/astropy",
+    "difficulty": "1-4 hours",
+    "base_commit": "6500928dc0e57be8f06d1162eacc3ba5e2eff692",
+    "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13398:latest"
+  },
+  {
+    "instance_id": "psf__requests-5414",
+    "repo": "psf/requests",
+    "difficulty": "<15 min fix",
+    "base_commit": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+    "image": "swebench/sweb.eval.x86_64.psf_1776_requests-5414:latest"
+  },
+  {
+    "instance_id": "psf__requests-1142",
+    "repo": "psf/requests",
+    "difficulty": "<15 min fix",
+    "base_commit": "22623bd8c265b78b161542663ee980738441c307",
+    "image": "swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest"
+  },
+  {
+    "instance_id": "sphinx-doc__sphinx-10435",
+    "repo": "sphinx-doc/sphinx",
+    "difficulty": "<15 min fix",
+    "base_commit": "f1061c012e214f16fd8790dec3c283d787e3daa8",
+    "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-10435:latest"
+  },
+  {
+    "instance_id": "sphinx-doc__sphinx-10673",
+    "repo": "sphinx-doc/sphinx",
+    "difficulty": "15 min - 1 hour",
+    "base_commit": "f35d2a6cc726f97d0e859ca7a0e1729f7da8a6c8",
+    "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-10673:latest"
+  }
+]

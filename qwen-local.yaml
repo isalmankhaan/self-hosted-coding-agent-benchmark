@@ -1,0 +1,14 @@
+model:
+  model_name: hosted_vllm/qwen-coder
+  cost_tracking: ignore_errors
+  model_kwargs:
+    api_base: http://127.0.0.1:8000/v1
+    api_key: local
+    temperature: 0
+    max_tokens: 2048
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+agent:
+  step_limit: 50
+  cost_limit: 0
