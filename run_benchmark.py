@@ -236,25 +236,5 @@ for number, item in enumerate(issues, 1):
     print("\nISSUE SUMMARY:")
     print(json.dumps(result, indent=2))
 
-    containers = subprocess.check_output(
-        [
-            "docker", "ps", "-aq",
-            "--filter", f"ancestor={image}",
-            "--filter", "name=minisweagent-"
-        ],
-        text=True
-    ).split()
-
-    for container in containers:
-        run(
-            ["docker", "stop", container],
-            folder / "docker-cleanup.log"
-        )
-
-    # Remove only this benchmark's completed Docker image.
-    run(
-        ["docker", "rmi", image],
-        folder / "docker-cleanup.log"
-    )
 
 print("\nBENCHMARK EXECUTION FINISHED")
