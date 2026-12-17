@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path("results/benchmark-10")
 DATASET = "SWE-bench/SWE-bench_Verified"
 
+RUN_ID = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
 issues = json.loads(
     (Path(__file__).resolve().parent / "selected_issues.json").read_text()
 )
@@ -199,7 +201,7 @@ for number, item in enumerate(issues, 1):
             "--instance_ids", issue,
             "--predictions_path", str(preds),
             "--max_workers", "1",
-            "--run_id", f"benchmark-10-{issue}"
+            "--run_id", f"benchmark-10-{RUN_ID}-{issue}"
         ], folder / "evaluation.log")
 
         result["evaluation_seconds"] = round(
@@ -210,7 +212,7 @@ for number, item in enumerate(issues, 1):
 
     if eval_code == 0:
         result["resolved"] = read_evaluation_result(
-            f"benchmark-10-{issue}", issue
+            f"benchmark-10-{RUN_ID}-{issue}", issue
         )
     else:
         result["resolved"] = False
