@@ -50,10 +50,13 @@ for number, item in enumerate(issues, 1):
     print(f"ISSUE {number}/{len(issues)}: {issue}")
     print(f"{'=' * 70}")
 
-    free_gb = shutil.disk_usage("/mnt/c").free / 1024**3
+    
+    disk_path = Path("/mnt/c") if Path("/mnt/c").exists() else Path.cwd()
+    free_gb = shutil.disk_usage(disk_path).free / 1024**3
+
 
     if free_gb < 2:
-        print("Windows C: drive has less than 2 GiB free.")
+        print(f"Less than 2 GiB free on {disk_path}.")
         print("Benchmark paused to protect available disk space.")
         break
 
