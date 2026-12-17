@@ -10,6 +10,7 @@ The agent commands took 57m 33s combined. The full scored session took approxima
 
 ## Files
 
+- [How to reproduce the benchmark](REPRODUCING.md)
 - [Per-issue results and telemetry summary](benchmark-results.csv)
 - [Experiment architecture](03-experiment-architecture.png)
 - [GPU telemetry during the benchmark](02-gpu-telemetry.png)
